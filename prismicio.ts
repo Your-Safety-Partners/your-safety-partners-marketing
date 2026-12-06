@@ -31,6 +31,10 @@ const routes: prismic.ClientConfig['routes'] = [
     type: 'industry',
     path: '/industry/:uid',
   },
+  {
+    type: 'resource',
+    path: '/resources/:uid',
+  },
 ];
 
 /**

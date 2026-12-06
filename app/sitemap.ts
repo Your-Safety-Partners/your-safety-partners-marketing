@@ -2,6 +2,11 @@ import { MetadataRoute } from 'next';
 import { PageDocument } from '#prismicio-types.js';
 import { createClient } from '@/prismicio';
 import { getIndustryDocuments, getIndustryPath } from '@/lib/industry';
+import {
+  getResourceDocuments,
+  getResourcePath,
+  RESOURCES_PATH,
+} from '@/lib/resources';
 import { MODULE_SITEMAP_PATHS } from '@/lib/module-routes';
 import { SITE_URL } from '@/lib/seo-metadata';
 
@@ -19,6 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/features',
     '/about-us',
     '/privacy-policy',
+    RESOURCES_PATH,
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
@@ -54,6 +60,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     console.error('Sitemap industry error:', e);
   }
 
+  // 4. Resource articles
+  let resourceRoutes: MetadataRoute.Sitemap = [];
+  try {
+    const resources = await getResourceDocuments();
+    resourceRoutes = resources.map((resource) => ({
+      url: `${baseUrl}${getResourcePath(resource.uid)}`,
+      lastModified: new Date(resource.last_publication_date),
+      changeFrequency: 'weekly' as const,
+      priority: 0.7,
+    }));
+  } catch (e) {
+    console.error('Sitemap resource error:', e);
+  }
+
   const moduleRoutes = MODULE_SITEMAP_PATHS.map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
@@ -61,5 +81,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  return [...routes, ...prismicRoutes, ...moduleRoutes, ...industryRoutes];
+  return [
+    ...routes,
+    ...prismicRoutes,
+    ...moduleRoutes,
+    ...industryRoutes,
+    ...resourceRoutes,
+  ];
 }

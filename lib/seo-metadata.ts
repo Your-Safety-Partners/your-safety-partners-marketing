@@ -79,6 +79,11 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     description:
       "Explore Your Safety Portal's full feature set - real-time incident reporting, digital training matrix, custom form builder, compliance audits, and more.",
   },
+  resources: {
+    title: "Resources | Your Safety Portal",
+    description:
+      "WHS guides, case notes, and practical checklists to help Australian businesses keep safety documentation clear, current, and followed on site.",
+  },
 };
 
 export function getPageSeo(slug: string): PageSeo | undefined {

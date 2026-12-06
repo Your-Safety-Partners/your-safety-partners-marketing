@@ -126,6 +126,9 @@ export function Footer() {
               <Link href="/book-a-demo" className={linkClass}>
                 Book a demo
               </Link>
+              <Link href="/resources" className={linkClass}>
+                Resources
+              </Link>
             </nav>
           </div>
 

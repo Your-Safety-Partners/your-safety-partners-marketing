@@ -63,4 +63,5 @@ export type NavItem = NavLinkItem | NavDropdownItem;
 export const mainNavItems: NavItem[] = [
   { type: 'link', href: '/about-us', label: 'About Us' },
   { type: 'dropdown', label: 'Products', items: productsItems, columns: 2 },
+  { type: 'link', href: '/resources', label: 'Resources' },
 ];

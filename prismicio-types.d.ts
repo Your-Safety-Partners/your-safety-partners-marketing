@@ -1334,6 +1334,197 @@ export type PrivacyPolicyDocument<Lang extends string = string> =
     Lang
   >;
 
+/**
+ * Item in *Resource → Article Section*
+ */
+export interface ResourceDocumentDataArticleSectionItem {
+  /**
+   * Section Title field in *Resource → Article Section*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: resource.article_section[].section_title
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  section_title: prismic.KeyTextField;
+
+  /**
+   * Section Content field in *Resource → Article Section*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: resource.article_section[].section_content
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  section_content: prismic.RichTextField;
+}
+
+type ResourceDocumentDataSlicesSlice = never;
+
+/**
+ * Content for Resource documents
+ */
+interface ResourceDocumentData {
+  /**
+   * Title field in *Resource*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: resource.title
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  title: prismic.KeyTextField;
+
+  /**
+   * Description field in *Resource*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: resource.description
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  description: prismic.KeyTextField;
+
+  /**
+   * Hero Image field in *Resource*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: resource.hero_image
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  hero_image: prismic.ImageField<never>;
+
+  /**
+   * Article Section field in *Resource*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: resource.article_section[]
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  article_section: prismic.GroupField<
+    Simplify<ResourceDocumentDataArticleSectionItem>
+  >;
+
+  /**
+   * Author Name field in *Resource*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: resource.author_name
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  author_name: prismic.KeyTextField;
+
+  /**
+   * Published Date field in *Resource*
+   *
+   * - **Field Type**: Date
+   * - **Placeholder**: *None*
+   * - **API ID Path**: resource.published_date
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/fields/date
+   */
+  published_date: prismic.DateField;
+
+  /**
+   * Last Reviewed Date field in *Resource*
+   *
+   * - **Field Type**: Date
+   * - **Placeholder**: *None*
+   * - **API ID Path**: resource.last_reviewed_date
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/fields/date
+   */
+  last_reviewed_date: prismic.DateField;
+
+  /**
+   * Disclaimer field in *Resource*
+   *
+   * - **Field Type**: Rich Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: resource.disclaimer
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/fields/rich-text
+   */
+  disclaimer: prismic.RichTextField;
+
+  /**
+   * PDF File field in *Resource*
+   *
+   * - **Field Type**: Link to Media
+   * - **Placeholder**: *None*
+   * - **API ID Path**: resource.pdf_file
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/fields/link-to-media
+   */
+  pdf_file: prismic.LinkToMediaField<prismic.FieldState, never>;
+
+  /**
+   * Slice Zone field in *Resource*
+   *
+   * - **Field Type**: Slice Zone
+   * - **Placeholder**: *None*
+   * - **API ID Path**: resource.slices[]
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/slices
+   */
+  slices: prismic.SliceZone<ResourceDocumentDataSlicesSlice>; /**
+   * Meta Title field in *Resource*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: A title of the page used for social media and search engines
+   * - **API ID Path**: resource.meta_title
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  meta_title: prismic.KeyTextField;
+
+  /**
+   * Meta Description field in *Resource*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: A brief summary of the page
+   * - **API ID Path**: resource.meta_description
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  meta_description: prismic.KeyTextField;
+
+  /**
+   * Meta Image field in *Resource*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: resource.meta_image
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  meta_image: prismic.ImageField<never>;
+}
+
+/**
+ * Resource document from Prismic
+ *
+ * - **API ID**: `resource`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type ResourceDocument<Lang extends string = string> =
+  prismic.PrismicDocumentWithUID<
+    Simplify<ResourceDocumentData>,
+    'resource',
+    Lang
+  >;
+
 type SafetyAuditsAndInspectionsDocumentDataSlicesSlice =
   | SubpageHeroSectionSlice
   | CallToActionSlice
@@ -1621,6 +1812,7 @@ export type AllDocumentTypes =
   | PageDocument
   | PoliciesModuleDocument
   | PrivacyPolicyDocument
+  | ResourceDocument
   | SafetyAuditsAndInspectionsDocument
   | SafetyTrainingAndCompetencyManagementDocument
   | TrainingModuleDocument
@@ -3762,6 +3954,10 @@ declare module '@prismicio/client' {
       PrivacyPolicyDocument,
       PrivacyPolicyDocumentData,
       PrivacyPolicyDocumentDataSlicesSlice,
+      ResourceDocument,
+      ResourceDocumentData,
+      ResourceDocumentDataArticleSectionItem,
+      ResourceDocumentDataSlicesSlice,
       SafetyAuditsAndInspectionsDocument,
       SafetyAuditsAndInspectionsDocumentData,
       SafetyAuditsAndInspectionsDocumentDataSlicesSlice,

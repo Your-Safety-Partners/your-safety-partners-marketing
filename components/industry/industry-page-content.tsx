@@ -9,11 +9,18 @@ import { iconForIndustryLabel } from "@/lib/industry-icons";
 import { inter } from "@/lib/fonts/inter";
 import { cn } from "@/lib/utils";
 
+type RelatedResourceLink = {
+  href: string;
+  label: string;
+  description: string;
+};
+
 type IndustryPageContentProps = {
   title: string;
   description?: string | null;
   body: RichTextField;
   slug?: string;
+  relatedResources?: RelatedResourceLink[];
 };
 
 const bodyComponents = {
@@ -76,6 +83,7 @@ export function IndustryPageContent({
   description,
   body,
   slug,
+  relatedResources = [],
 }: IndustryPageContentProps) {
   const Icon = iconForIndustryLabel(slug ?? title);
   const shortLabel = title
@@ -185,6 +193,31 @@ export function IndustryPageContent({
                 </div>
               ) : null}
             </SliceEntrance>
+
+            {relatedResources.length > 0 ? (
+              <SliceEntrance from="left" delayMs={60} className="mt-12">
+                <h2 className="text-xl font-bold tracking-tight text-gray-800 md:text-2xl">
+                  Related reading
+                </h2>
+                <ul className="mt-4 space-y-3">
+                  {relatedResources.map((item) => (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        className="group block rounded-xl border border-slate-200 bg-white px-4 py-3 transition-colors hover:border-violet-700 hover:bg-violet-50/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+                      >
+                        <span className="font-semibold text-violet-700 group-hover:underline">
+                          {item.label}
+                        </span>
+                        <span className="mt-1 block text-sm leading-relaxed text-gray-500">
+                          {item.description}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </SliceEntrance>
+            ) : null}
           </div>
         </div>
       </section>
