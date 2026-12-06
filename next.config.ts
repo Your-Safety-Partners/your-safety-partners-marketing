@@ -5,10 +5,7 @@ import { MODULE_REDIRECTS } from "./lib/module-routes";
 const projectRoot = path.resolve(process.cwd());
 
 const nextConfig: NextConfig = {
-  /* config options here */
   reactCompiler: true,
-  // Keep module resolution inside this app. Without this, the dev server
-  // looks for tailwindcss in the parent folder and fails.
   turbopack: {
     root: projectRoot,
   },
@@ -18,13 +15,13 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       {
-        protocol: 'https',
-        hostname: 'static.ghost.org',
+        protocol: "https",
+        hostname: "static.ghost.org",
       },
       // If your Ghost site uses a custom domain, add that hostname here too:
       {
-        protocol: 'https',
-        hostname: 'your-safety-portal.ghost.io', 
+        protocol: "https",
+        hostname: "your-safety-portal.ghost.io",
       },
     ],
   },

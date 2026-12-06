@@ -1,12 +1,15 @@
-import { FC, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
+import Link from 'next/link';
 import { Content, isFilled } from '@prismicio/client';
 import { PrismicRichText, SliceComponentProps } from '@prismicio/react';
 import {
   Building2,
   Factory,
+  Flame,
   HardHat,
   HeartPulse,
   Package,
+  Recycle,
   ShoppingCart,
   Tractor,
   Truck,
@@ -15,6 +18,11 @@ import {
 } from 'lucide-react';
 
 import { SliceEntrance, SliceEntranceGroup } from '@/components/slices/slice-entrance';
+import {
+  getIndustryDocuments,
+  getIndustryPath,
+  resolveIndustryUidFromTitle,
+} from '@/lib/industry';
 import { inter } from '@/lib/fonts/inter';
 import { cn } from '@/lib/utils';
 
@@ -31,6 +39,8 @@ const DEFAULT_CARDS: { title: string; description: string }[] = [
   { title: 'Healthcare & Aged Care', description: 'Patient & staff safety' },
   { title: 'Transport', description: 'Fleet & driver safety' },
   { title: 'Retail', description: 'In-store safety' },
+  { title: 'Oil & Gas', description: 'Hazardous site safety' },
+  { title: 'Waste & Remediation', description: 'Environmental & field safety' },
 ];
 
 const STAGGER_MS = 45;
@@ -70,11 +80,52 @@ function iconForIndustryTitle(title: string): LucideIcon {
   if (t.includes('healthcare') || t.includes('aged care')) return HeartPulse;
   if (t.includes('transport')) return Truck;
   if (t.includes('retail')) return ShoppingCart;
+  if (t.includes('oil') || t.includes('gas')) return Flame;
+  if (t.includes('waste') || t.includes('remediation')) return Recycle;
   return Building2;
 }
 
-const Industries: FC<IndustriesProps> = ({ slice }) => {
+type IndustryCardProps = {
+  title: string;
+  description?: ReactNode;
+  href: string | null;
+  icon: ReactNode;
+  index: number;
+};
+
+function IndustryCard({ title, description, href, icon, index }: IndustryCardProps) {
+  const content = (
+    <>
+      <div className="mb-3 shrink-0 text-violet-600 md:mb-4" aria-hidden>
+        {icon}
+      </div>
+      {title ? (
+        <h3 className={cn(industryTitleClassName, 'text-sm md:text-base')}>{title}</h3>
+      ) : null}
+      {description}
+    </>
+  );
+
+  return (
+    <SliceEntrance
+      from="left"
+      delayMs={index * STAGGER_MS}
+      className={industryCardWrapperClassName}
+    >
+      {href ? (
+        <Link href={href} className={cn(industryCardClassName, 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400')}>
+          {content}
+        </Link>
+      ) : (
+        <article className={industryCardClassName}>{content}</article>
+      )}
+    </SliceEntrance>
+  );
+}
+
+export default async function Industries({ slice }: IndustriesProps) {
   const { section_title, section_description, industries } = slice.primary;
+  const publishedIndustries = await getIndustryDocuments();
 
   const heading =
     section_title?.trim() && section_title.trim().length > 0
@@ -124,74 +175,68 @@ const Industries: FC<IndustriesProps> = ({ slice }) => {
           {useDefaults
             ? DEFAULT_CARDS.map((card, index) => {
                 const Icon = iconForIndustryTitle(card.title);
+                const uid = resolveIndustryUidFromTitle(
+                  card.title,
+                  publishedIndustries,
+                );
+
                 return (
-                  <SliceEntrance
+                  <IndustryCard
                     key={card.title}
-                    from="left"
-                    delayMs={index * STAGGER_MS}
-                    className={industryCardWrapperClassName}
-                  >
-                    <article className={industryCardClassName}>
-                      <div className="mb-3 text-violet-600 md:mb-4" aria-hidden>
-                        <Icon className="size-8 md:size-9" strokeWidth={1.5} />
-                      </div>
-                      <h3 className={cn(industryTitleClassName, 'text-sm md:text-base')}>{card.title}</h3>
+                    title={card.title}
+                    href={uid ? getIndustryPath(uid) : null}
+                    index={index}
+                    icon={<Icon className="size-8 md:size-9" strokeWidth={1.5} />}
+                    description={
                       <p className="mt-1 text-xs leading-relaxed text-gray-500 transition-colors duration-200 group-hover:text-violet-500 md:mt-2 md:text-sm">
                         {card.description}
                       </p>
-                    </article>
-                  </SliceEntrance>
+                    }
+                  />
                 );
               })
             : cmsRows.map((row, index) => {
                 const title = row.industry_item?.trim() ?? '';
                 const Icon = iconForIndustryTitle(title);
+                const uid = resolveIndustryUidFromTitle(title, publishedIndustries);
                 const key = `${title}-${index}`;
 
                 return (
-                  <SliceEntrance
+                  <IndustryCard
                     key={key}
-                    from="left"
-                    delayMs={index * STAGGER_MS}
-                    className={industryCardWrapperClassName}
-                  >
-                    <article className={industryCardClassName}>
-                      <div className="mb-3 shrink-0 md:mb-4" aria-hidden>
-                        {isFilled.image(row.industry_icon) ? (
-                          // eslint-disable-next-line @next/next/no-img-element -- Prismic industry icon
-                          <img
-                            src={row.industry_icon.url ?? ''}
-                            alt={row.industry_icon.alt ?? ''}
-                            width={36}
-                            height={36}
-                            className="size-8 object-contain md:size-9"
-                            draggable={false}
-                          />
-                        ) : (
-                          <span className="inline-flex text-violet-600">
-                            <Icon className="size-8 md:size-9" strokeWidth={1.5} />
-                          </span>
-                        )}
-                      </div>
-                      {title ? (
-                        <h3 className={cn(industryTitleClassName, 'text-sm md:text-base')}>{title}</h3>
-                      ) : null}
-                      {isFilled.richText(row.description) ? (
+                    title={title}
+                    href={uid ? getIndustryPath(uid) : null}
+                    index={index}
+                    icon={
+                      isFilled.image(row.industry_icon) ? (
+                        // eslint-disable-next-line @next/next/no-img-element -- Prismic industry icon
+                        <img
+                          src={row.industry_icon.url ?? ''}
+                          alt={row.industry_icon.alt ?? ''}
+                          width={36}
+                          height={36}
+                          className="size-8 object-contain md:size-9"
+                          draggable={false}
+                        />
+                      ) : (
+                        <Icon className="size-8 md:size-9" strokeWidth={1.5} />
+                      )
+                    }
+                    description={
+                      isFilled.richText(row.description) ? (
                         <div className="mt-1 min-w-0 [&_p+p]:mt-2">
                           <PrismicRichText
                             field={row.description}
                             components={cardDescriptionComponents}
                           />
                         </div>
-                      ) : null}
-                    </article>
-                  </SliceEntrance>
+                      ) : null
+                    }
+                  />
                 );
               })}
         </SliceEntranceGroup>
       </div>
     </section>
   );
-};
-
-export default Industries;
+}

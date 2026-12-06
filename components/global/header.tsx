@@ -33,10 +33,10 @@ export function Header() {
         </div>
         <div className="flex items-center gap-2">
           <Link
-            href="/contact"
+            href="/book-a-demo"
             className="hidden md:inline-flex items-center justify-center rounded-md bg-violet-700 px-[20px] py-[12px] text-base font-medium text-white transition-colors hover:bg-violet-700/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2"
           >
-            Contact Us
+            Book a Demo
           </Link>
           <HeaderMobileNav />
         </div>

@@ -6,29 +6,6 @@ export type NavMenuItem = {
   description: string;
 };
 
-export const PORTAL_LOGIN_URL = 'https://app.yoursafetyportal.com.au/login';
-
-export const solutionsItems: NavMenuItem[] = [
-  {
-    href: PORTAL_LOGIN_URL,
-    title: 'WHS Compliance Management',
-    description:
-      'Manage obligations, policies, audits, and legislative requirements in one system.',
-  },
-  {
-    href: PORTAL_LOGIN_URL,
-    title: 'Safety Training & Competency Management',
-    description:
-      'Manage inductions, training records, competencies, and certification renewals.',
-  },
-  {
-    href: PORTAL_LOGIN_URL,
-    title: 'Safety Audits & Inspections',
-    description:
-      'Detailed workplace assessments to identify hazards and ensure compliance with local regulations.',
-  },
-];
-
 export const productsItems: NavMenuItem[] = [
   {
     href: getModulePath('policies'),
@@ -85,11 +62,5 @@ export type NavItem = NavLinkItem | NavDropdownItem;
 
 export const mainNavItems: NavItem[] = [
   { type: 'link', href: '/about-us', label: 'About Us' },
-  {
-    type: 'dropdown',
-    label: 'Solutions',
-    items: solutionsItems,
-    columns: 1,
-  },
   { type: 'dropdown', label: 'Products', items: productsItems, columns: 2 },
 ];

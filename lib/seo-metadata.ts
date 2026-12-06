@@ -86,25 +86,8 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
 };
 
-export const INDUSTRY_PAGE_SEO: Record<string, PageSeo> = {
-  construction: {
-    title: "Construction Safety Compliance Software | Your Safety Portal",
-    description:
-      "Keep construction sites WHS-compliant with digital inspections, contractor management, site inductions, and mobile hazard reporting. Built for site managers.",
-  },
-  manufacturing: {
-    title: "Manufacturing WHS & Safety Software | Your Safety Portal",
-    description:
-      "Manage factory floor safety with WHS-aligned workflows. Digitise LOTO procedures, track hazards via QR code, and maintain a complete training matrix.",
-  },
-};
-
 export function getPageSeo(slug: string): PageSeo | undefined {
   return PAGE_SEO[slug];
-}
-
-export function getIndustryPageSeo(slug: string): PageSeo | undefined {
-  return INDUSTRY_PAGE_SEO[slug];
 }
 
 export function formatTitleWithBrand(pageTitle: string): string {

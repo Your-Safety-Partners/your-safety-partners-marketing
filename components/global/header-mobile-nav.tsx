@@ -126,10 +126,10 @@ export function HeaderMobileNav() {
         <SheetFooter className="border-t border-gray-200 bg-white p-4">
           <SheetClose asChild>
             <Link
-              href="/contact"
+              href="/book-a-demo"
               className="inline-flex w-full items-center justify-center rounded-md bg-violet-700 px-5 py-3 text-base font-medium text-white transition-colors hover:bg-violet-700/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2"
             >
-              Contact Us
+              Book a Demo
             </Link>
           </SheetClose>
         </SheetFooter>

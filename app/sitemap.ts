@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next';
 import { PageDocument } from '#prismicio-types.js';
 import { createClient } from '@/prismicio';
-import { getIndustries } from '@/lib/outrank';
+import { getIndustryDocuments, getIndustryPath } from '@/lib/industry';
 import { MODULE_SITEMAP_PATHS } from '@/lib/module-routes';
 import { SITE_URL } from '@/lib/seo-metadata';
 
@@ -41,13 +41,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  // 3. Programmatic industry pages
+  // 3. Industry pages
   let industryRoutes: MetadataRoute.Sitemap = [];
   try {
-    const industries = await getIndustries();
-    industryRoutes = industries.map((ind) => ({
-      url: `${baseUrl}/industry/${ind.slug}`,
-      lastModified: new Date(),
+    const industries = await getIndustryDocuments();
+    industryRoutes = industries.map((industry) => ({
+      url: `${baseUrl}${getIndustryPath(industry.uid)}`,
+      lastModified: new Date(industry.last_publication_date),
       changeFrequency: 'weekly' as const,
       priority: 0.6,
     }));
