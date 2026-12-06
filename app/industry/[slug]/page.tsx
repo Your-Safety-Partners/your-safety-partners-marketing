@@ -67,6 +67,7 @@ export default async function IndustrySlugPage({ params }: Props) {
       title={title || BRAND_NAME}
       description={page.data.description}
       body={page.data.body}
+      slug={slug}
     />
   );
 }

@@ -79,11 +79,6 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     description:
       "Explore Your Safety Portal's full feature set - real-time incident reporting, digital training matrix, custom form builder, compliance audits, and more.",
   },
-  industry: {
-    title: "Industries | Your Safety Portal",
-    description:
-      "Your Safety Portal adapts to your industry. Explore tailored WHS compliance solutions for construction, manufacturing, healthcare, retail, and more.",
-  },
 };
 
 export function getPageSeo(slug: string): PageSeo | undefined {

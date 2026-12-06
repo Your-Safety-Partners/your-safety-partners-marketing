@@ -19,7 +19,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/features',
     '/about-us',
     '/privacy-policy',
-    '/industry',
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),

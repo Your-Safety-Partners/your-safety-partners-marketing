@@ -2,27 +2,13 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { Content, isFilled } from '@prismicio/client';
 import { PrismicRichText, SliceComponentProps } from '@prismicio/react';
-import {
-  Building2,
-  Factory,
-  Flame,
-  HardHat,
-  HeartPulse,
-  Package,
-  Recycle,
-  ShoppingCart,
-  Tractor,
-  Truck,
-  UtensilsCrossed,
-  type LucideIcon,
-} from 'lucide-react';
-
 import { SliceEntrance, SliceEntranceGroup } from '@/components/slices/slice-entrance';
 import {
   getIndustryDocuments,
   getIndustryPath,
   resolveIndustryUidFromTitle,
 } from '@/lib/industry';
+import { iconForIndustryLabel } from '@/lib/industry-icons';
 import { inter } from '@/lib/fonts/inter';
 import { cn } from '@/lib/utils';
 
@@ -69,21 +55,6 @@ const cardDescriptionComponents = {
 
 const industryCardWrapperClassName =
   'w-[calc(50%-0.5rem)] md:w-[calc(50%-0.625rem)] lg:w-[calc(25%-1.125rem)]';
-
-function iconForIndustryTitle(title: string): LucideIcon {
-  const t = title.toLowerCase();
-  if (t.includes('construction')) return HardHat;
-  if (t.includes('manufacturing')) return Factory;
-  if (t.includes('warehous') || t.includes('logistics')) return Package;
-  if (t.includes('food') || t.includes('hospitality')) return UtensilsCrossed;
-  if (t.includes('agriculture')) return Tractor;
-  if (t.includes('healthcare') || t.includes('aged care')) return HeartPulse;
-  if (t.includes('transport')) return Truck;
-  if (t.includes('retail')) return ShoppingCart;
-  if (t.includes('oil') || t.includes('gas')) return Flame;
-  if (t.includes('waste') || t.includes('remediation')) return Recycle;
-  return Building2;
-}
 
 type IndustryCardProps = {
   title: string;
@@ -174,7 +145,7 @@ export default async function Industries({ slice }: IndustriesProps) {
         <SliceEntranceGroup className="mt-12 flex flex-wrap justify-center gap-4 md:gap-5 lg:mt-14 lg:gap-6">
           {useDefaults
             ? DEFAULT_CARDS.map((card, index) => {
-                const Icon = iconForIndustryTitle(card.title);
+                const Icon = iconForIndustryLabel(card.title);
                 const uid = resolveIndustryUidFromTitle(
                   card.title,
                   publishedIndustries,
@@ -197,7 +168,7 @@ export default async function Industries({ slice }: IndustriesProps) {
               })
             : cmsRows.map((row, index) => {
                 const title = row.industry_item?.trim() ?? '';
-                const Icon = iconForIndustryTitle(title);
+                const Icon = iconForIndustryLabel(title);
                 const uid = resolveIndustryUidFromTitle(title, publishedIndustries);
                 const key = `${title}-${index}`;
 
