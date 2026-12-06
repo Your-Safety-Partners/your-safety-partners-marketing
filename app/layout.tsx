@@ -1,13 +1,19 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { GoogleTagManager } from "@next/third-parties/google";
 import { Toaster } from "sonner";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Header } from "@/components/global/header";
 import { Footer } from "@/components/global/footer";
+import { JsonLd } from "@/components/resources/json-ld";
 import { PrismicPreview } from "@prismicio/next";
 import { repositoryName } from "@/prismicio";
-import { SITE_URL } from "@/lib/seo-metadata";
+import { buildOrganizationJsonLd } from "@/lib/organization-json-ld";
+import {
+  BRAND_NAME,
+  DEFAULT_DESCRIPTION,
+  DEFAULT_OG_IMAGE_PATH,
+  SITE_URL,
+} from "@/lib/seo-metadata";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -22,11 +28,32 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Your Safety Portal",
-  description:
-    "Manage policies, training, forms, inspections, hazards & contractors in one platform. Built by safety professionals. WHS-aligned. 100+ Australian businesses.",
+  title: {
+    default: BRAND_NAME,
+  },
+  description: DEFAULT_DESCRIPTION,
   verification: {
     google: "H7qjLJ7jmSCyH1HSFPS1Ow30nIAS8xvX8b2Nto2U8SY",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_AU",
+    url: SITE_URL,
+    siteName: BRAND_NAME,
+    title: BRAND_NAME,
+    description: DEFAULT_DESCRIPTION,
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE_PATH,
+        alt: BRAND_NAME,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: BRAND_NAME,
+    description: DEFAULT_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE_PATH],
   },
 };
 
@@ -36,11 +63,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en-AU">
       <GoogleTagManager gtmId="GTM-MXSLXDFH" />
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}
       >
+        <JsonLd data={buildOrganizationJsonLd()} />
         {/* Google Tag Manager (noscript) */}
         <noscript>
           <iframe
@@ -52,28 +80,10 @@ export default function RootLayout({
         </noscript>
         {/* End Google Tag Manager (noscript) */}
         <Header />
-        <main className="flex-1 flex flex-col">
-          {children}
-        </main>
+        <main className="flex-1 flex flex-col">{children}</main>
         <Footer />
         <Toaster />
         <PrismicPreview repositoryName={repositoryName} />
-
-        {/* Google Analytics Setup */}
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID}`}
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer ||[];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID}', {
-              page_path: window.location.pathname,
-            });
-          `}
-        </Script>
       </body>
     </html>
   );

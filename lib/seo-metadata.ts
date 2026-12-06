@@ -2,6 +2,15 @@ import type { Metadata } from "next";
 
 export const BRAND_NAME = "Your Safety Portal";
 export const SITE_URL = "https://www.yoursafetyportal.com.au";
+export const COMPANY_NAME = "Your Safety Partners";
+export const LINKEDIN_URL =
+  "https://www.linkedin.com/company/your-safety-partners/";
+/** Default share image until a dedicated 1200×630 asset is added. */
+export const DEFAULT_OG_IMAGE_PATH = "/logo.png";
+export const DEFAULT_OG_IMAGE_URL = `${SITE_URL}${DEFAULT_OG_IMAGE_PATH}`;
+
+export const DEFAULT_DESCRIPTION =
+  "Manage policies, training, forms, inspections, hazards & contractors in one platform. Built by safety professionals. WHS-aligned. 100+ Australian businesses.";
 
 export type PageSeo = {
   title: string;
@@ -11,8 +20,7 @@ export type PageSeo = {
 export const PAGE_SEO: Record<string, PageSeo> = {
   home: {
     title: "Your Safety Portal - OHS/WHS Online Safety Management Software",
-    description:
-      "Manage policies, training, forms, inspections, hazards & contractors in one platform. Built by safety professionals. WHS-aligned. 100+ Australian businesses.",
+    description: DEFAULT_DESCRIPTION,
   },
   "about-us": {
     title: "About Your Safety Portal | Built by Safety Professionals",
