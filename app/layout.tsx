@@ -34,10 +34,12 @@ export const metadata: Metadata = {
   description: DEFAULT_DESCRIPTION,
   icons: {
     icon: [
-      { url: "/favicon.png", type: "image/png" },
-      { url: "/icon.png", type: "image/png", sizes: "512x512" },
+      { url: "/favicon.ico?v=3", sizes: "any" },
+      { url: "/favicon.png?v=3", type: "image/png" },
+      { url: "/icon.png?v=3", type: "image/png", sizes: "512x512" },
     ],
-    apple: [{ url: "/apple-icon.png", type: "image/png" }],
+    apple: [{ url: "/apple-icon.png?v=3", type: "image/png" }],
+    shortcut: ["/favicon.ico?v=3"],
   },
   verification: {
     google: "H7qjLJ7jmSCyH1HSFPS1Ow30nIAS8xvX8b2Nto2U8SY",
