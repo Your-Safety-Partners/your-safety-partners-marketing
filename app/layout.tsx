@@ -32,6 +32,13 @@ export const metadata: Metadata = {
     default: BRAND_NAME,
   },
   description: DEFAULT_DESCRIPTION,
+  icons: {
+    icon: [
+      { url: "/favicon.png", type: "image/png" },
+      { url: "/icon.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: [{ url: "/apple-icon.png", type: "image/png" }],
+  },
   verification: {
     google: "H7qjLJ7jmSCyH1HSFPS1Ow30nIAS8xvX8b2Nto2U8SY",
   },
