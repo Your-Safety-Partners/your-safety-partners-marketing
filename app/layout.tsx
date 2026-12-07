@@ -30,6 +30,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: BRAND_NAME,
+    template: "%s",
   },
   description: DEFAULT_DESCRIPTION,
   icons: {
