@@ -71,7 +71,6 @@
     "eslint-config-next": "16.1.7",
     "slice-machine-ui": "2.21.1",
     "tailwindcss": "^4",
-    "to-ico": "^1.1.5",
     "tsx": "^4.23.0",
     "typescript": "^5"
   }
