@@ -58,9 +58,9 @@ export const PAGE_SEO: Record<string, PageSeo> = {
       "Build and deploy digital forms for any workplace need - risk assessments, checklists, sign-offs, and audits. QR code access, no login required.",
   },
   hazard_module: {
-    title: "Site Hazard & Incident Register Software | Your Safety Portal",
+    title: "Hazard Reporting & Risk Register | Your Safety Portal",
     description:
-      "Log, track, and close out workplace hazards, incidents, and corrective actions in one place. Risk-ranked, assigned, and fully auditable from any device.",
+      "Log, track, and close out workplace hazards, risks, and corrective actions in one place. Risk-ranked, assigned, and fully auditable from any device.",
   },
   inspection_module: {
     title: "Workplace Inspection Software | Your Safety Portal",
@@ -80,7 +80,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   contractor_module: {
     title: "Contractor Compliance Software | Your Safety Portal",
     description:
-      "Know exactly who is site-ready before they arrive on site.",
+      "Manage contractor inductions, licences, insurances and SWMS in one place. Know who is site-ready before they arrive. Built for Australian WHS compliance.",
   },
   features: {
     title: "Software Features | Your Safety Portal",

@@ -41,8 +41,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const fallbackTitle = formatTitleWithBrand(
     slug.replace(/[-_]/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()),
   );
-  const title = seo?.title ?? page.data.meta_title ?? fallbackTitle;
-  const description = seo?.description ?? page.data.meta_description ?? undefined;
+  // Prismic SEO fields win; the hard-coded PAGE_SEO values are only a fallback.
+  const title = page.data.meta_title?.trim() || seo?.title || fallbackTitle;
+  const description =
+    page.data.meta_description?.trim() || seo?.description || undefined;
   const canonicalPath = getModulePath(moduleRoute.urlSlug);
 
   return {

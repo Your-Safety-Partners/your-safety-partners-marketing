@@ -19,14 +19,16 @@ export async function generateMetadata(): Promise<Metadata> {
     };
   }
 
-  
+  const title = page.data.meta_title?.trim() || seo.title;
+  const description = page.data.meta_description?.trim() || seo.description;
+
   return {
-    title: seo.title,
-    description: seo.description,
+    title,
+    description,
     alternates: canonicalAlternates("/"),
     openGraph: {
-      title: seo.title,
-      description: seo.description,
+      title,
+      description,
       images: page.data.meta_image?.url ? [page.data.meta_image.url] : [],
     },
   };
