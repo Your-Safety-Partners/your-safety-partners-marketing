@@ -38,7 +38,7 @@ export default async function ResourcesIndexPage() {
               Resources
             </p>
             <h1 className="mt-3 text-3xl font-bold tracking-tight text-gray-800 md:text-4xl lg:text-5xl">
-              Resources
+              WHS Guides &amp; Resources
             </h1>
             <p className="mt-4 text-base leading-relaxed text-gray-600 md:text-lg">
               Guides and case notes to help Australian businesses keep WHS

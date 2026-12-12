@@ -81,7 +81,7 @@ export default async function FeaturesPage() {
       <section className="bg-muted/50 py-24 md:py-32 border-b border-border">
         <div className="container mx-auto px-4 text-center max-w-3xl">
           <h1 className="text-4xl md:text-6xl font-bold tracking-tighter mb-6">
-            Powerful Features for Modern Safety Teams
+            Safety Management Software Features
           </h1>
           <p className="text-xl text-muted-foreground mb-10">
             Everything you need to manage compliance, protect your workforce, and build a world-class safety culture.
