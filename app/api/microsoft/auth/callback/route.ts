@@ -39,7 +39,7 @@ export async function GET(request: Request) {
           code,
           redirect_uri: getMicrosoftOAuthRedirectUri(),
           grant_type: 'authorization_code',
-          scope: 'Calendars.ReadWrite offline_access User.Read',
+          scope: 'Calendars.ReadWrite Mail.Send offline_access User.Read',
         }),
         cache: 'no-store',
       }

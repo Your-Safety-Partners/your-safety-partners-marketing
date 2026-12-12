@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 
 import { getMicrosoftOAuthRedirectUri } from '@/lib/microsoft-graph/config';
 
-const SCOPES = ['Calendars.ReadWrite', 'offline_access', 'User.Read'];
+const SCOPES = ['Calendars.ReadWrite', 'Mail.Send', 'offline_access', 'User.Read'];
 
 export async function GET() {
   const clientId = process.env.MICROSOFT_CLIENT_ID?.trim();
