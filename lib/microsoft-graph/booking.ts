@@ -6,6 +6,7 @@ import {
 import { formatDemoDateTime } from '@/lib/demo-scheduling/timezone';
 import { getMicrosoftGraphAccessToken } from '@/lib/microsoft-graph/auth';
 import { isDemoSlotAvailable } from '@/lib/microsoft-graph/availability';
+import { escapeHtml, sendDemoBookingNotification } from '@/lib/microsoft-graph/notify';
 
 export type BookDemoEventInput = {
   name: string;
@@ -65,6 +66,15 @@ export async function createTeamsDemoEvent(
   }
 
   const accessToken = await getMicrosoftGraphAccessToken();
+  const safe = {
+    name: escapeHtml(name),
+    email: escapeHtml(email),
+    company: escapeHtml(company),
+    source: source ? escapeHtml(source) : '',
+    industry: industry ? escapeHtml(industry) : '',
+    landingPage: landingPage ? escapeHtml(landingPage) : '',
+    referrer: referrer ? escapeHtml(referrer) : '',
+  };
   const { startDateTime, endDateTime, timeZone } = getSlotDateTimes(
     preferredDate,
     preferredTime,
@@ -79,18 +89,18 @@ export async function createTeamsDemoEvent(
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      subject: `Your Safety Partners demo — ${company}`,
+      subject: `Your Safety Portal demo — ${company}`,
       body: {
         contentType: 'HTML',
         content: [
-          `<p><strong>Demo booked via yoursafetypartners.com</strong></p>`,
-          `<p><strong>Name:</strong> ${name}</p>`,
-          `<p><strong>Email:</strong> ${email}</p>`,
-          `<p><strong>Company:</strong> ${company}</p>`,
-          source ? `<p><strong>Source:</strong> ${source}</p>` : '',
-          industry ? `<p><strong>Industry page:</strong> ${industry}</p>` : '',
-          landingPage ? `<p><strong>Booking page URL:</strong> ${landingPage}</p>` : '',
-          referrer ? `<p><strong>Referrer:</strong> ${referrer}</p>` : '',
+          `<p><strong>Demo booked via yoursafetyportal.com.au</strong></p>`,
+          `<p><strong>Name:</strong> ${safe.name}</p>`,
+          `<p><strong>Email:</strong> ${safe.email}</p>`,
+          `<p><strong>Company:</strong> ${safe.company}</p>`,
+          safe.source ? `<p><strong>Source:</strong> ${safe.source}</p>` : '',
+          safe.industry ? `<p><strong>Industry page:</strong> ${safe.industry}</p>` : '',
+          safe.landingPage ? `<p><strong>Booking page URL:</strong> ${safe.landingPage}</p>` : '',
+          safe.referrer ? `<p><strong>Referrer:</strong> ${safe.referrer}</p>` : '',
         ].join(''),
       },
       start: { dateTime: startDateTime, timeZone },
@@ -113,9 +123,29 @@ export async function createTeamsDemoEvent(
   }
 
   const event = (await response.json()) as CreateEventResponse;
+  const formattedDateTime = formatDemoDateTime(preferredDate, preferredTime, config.timezone);
+
+  // Outlook never emails the organiser about an event they created, so send
+  // the organiser a separate notification. Never fail the booking over it.
+  try {
+    await sendDemoBookingNotification({
+      name,
+      email,
+      company,
+      formattedDateTime,
+      teamsJoinUrl: event.onlineMeeting?.joinUrl,
+      eventWebLink: event.webLink,
+      source,
+      industry,
+      landingPage,
+      referrer,
+    });
+  } catch (error) {
+    console.error('Demo booked, but the organiser notification email failed:', error);
+  }
 
   return {
-    formattedDateTime: formatDemoDateTime(preferredDate, preferredTime, config.timezone),
+    formattedDateTime,
     teamsJoinUrl: event.onlineMeeting?.joinUrl,
   };
 }

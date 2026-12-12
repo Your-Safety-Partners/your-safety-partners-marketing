@@ -1,6 +1,8 @@
 import { getMicrosoftGraphConfig } from '@/lib/microsoft-graph/config';
 
-const GRAPH_SCOPE = 'https://graph.microsoft.com/Calendars.ReadWrite offline_access';
+export const CALENDAR_SCOPE = 'https://graph.microsoft.com/Calendars.ReadWrite offline_access';
+export const MAIL_SCOPE =
+  'https://graph.microsoft.com/Mail.Send https://graph.microsoft.com/User.Read offline_access';
 
 type TokenResponse = {
   access_token?: string;
@@ -8,7 +10,9 @@ type TokenResponse = {
   error_description?: string;
 };
 
-export async function getMicrosoftGraphAccessToken(): Promise<string> {
+export async function getMicrosoftGraphAccessToken(
+  scope: string = CALENDAR_SCOPE
+): Promise<string> {
   const { tenantId, clientId, clientSecret, refreshToken } = getMicrosoftGraphConfig();
 
   const response = await fetch(
@@ -21,7 +25,7 @@ export async function getMicrosoftGraphAccessToken(): Promise<string> {
         client_secret: clientSecret,
         refresh_token: refreshToken,
         grant_type: 'refresh_token',
-        scope: GRAPH_SCOPE,
+        scope,
       }),
       cache: 'no-store',
     }
